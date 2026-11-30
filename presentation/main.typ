@@ -1,64 +1,98 @@
-#import "style.typ": slide, point, ink, accent
+#import "@preview/touying:0.7.4": config-colors, config-info, themes
+#import themes.metropolis: metropolis-theme, slide, title-slide
+#import "contribution.typ": contribution-sources
 
-#set document(title: "Кто такой автор научной статьи?")
-#set text(font: "Libertinus Serif", size: 17pt, lang: "ru", fill: ink)
-#set page(
-  width: 320mm,
-  height: 180mm,
-  margin: (x: 23mm, y: 19mm),
-  fill: rgb("#f6f4ec"),
-  footer: align(right)[#text(size: 10pt, fill: accent)[#context counter(page).display()]],
+#let section = sys.inputs.at("section", default: "presentation")
+#let contribution-only = section == "contribution"
+#let participants = sys.inputs.at("participants", default: "")
+#let group-title = [Кто такой автор научной статьи?]
+#let group-subtitle = [Научный вклад, граница авторства и ответственность.]
+
+#set document(title: if contribution-only { [Что считается научным вкладом?] } else { group-title })
+#set text(font: "Fira Sans", size: 21pt, lang: "ru")
+#set par(leading: 0.45em)
+#set list(spacing: 0.55em)
+#set enum(spacing: 0.55em)
+
+#show: metropolis-theme.with(
+  aspect-ratio: "16-9",
+  footer-progress: false,
+  footer-right: context [
+    #here().page() / #query(<presentation-end>).last().location().page()
+  ],
+  config-colors(primary: rgb("#23373b"), neutral-lightest: white),
+  config-info(
+    title: group-title,
+    subtitle: group-subtitle,
+    institution: [Уральский федеральный университет],
+  ),
 )
-#set par(leading: 0.65em)
 
-#align(horizon)[
-  #text(size: 15pt, fill: accent)[Тема 25]
-  #v(5mm)
-  #text(size: 43pt, weight: "bold")[Кто такой автор\ научной статьи?]
-  #v(5mm)
-  Научный вклад, граница авторства и ответственность
-]
-#pagebreak()
-
-#slide([Что считается научным вкладом?])[
-  #point([Постановка задачи.], [Уточнить гипотезу или выбрать дизайн исследования.])
-  #point([Получение данных.], [Собрать наблюдения, на которых основаны выводы.])
-  #point([Анализ и интерпретация.], [Разработать метод обработки или объяснить, что показывают результаты.])
-  #v(5mm)
-  *Пример.* Исследователь обнаружил, что способ отбора наблюдений исказил результат, и предложил анализ, который изменил вывод статьи.
-]
-#slide([Четыре критерия ICMJE])[
-  + Внести существенный вклад в замысел, дизайн, сбор, анализ или интерпретацию данных.
-  + Написать часть рукописи или критически пересмотреть её научное содержание.
-  + Одобрить версию, которая пойдёт в публикацию.
-  + Взять ответственность за работу и содействовать разбору вопросов о её точности и добросовестности.
-  #v(6mm)
-  ICMJE требует выполнения всех четырёх критериев. Для конкретной статьи сверяйтесь с правилами выбранного журнала.
+#if not contribution-only [
+  #title-slide(
+    config: config-colors(primary: white),
+    title: [
+      #text(size: 0.65em, weight: "regular")[Тема 25]
+      #v(0.35em)
+      #text(size: 1.35em, group-title)
+    ],
+    author: if participants == "" [
+      Участники группы
+      #v(1.2em)
+    ] else [
+      #participants
+    ],
+  )
 ]
 
-#slide([Где проходит граница авторства?])[
-  #point([Финансирование.], [Само по себе получение гранта не даёт авторства по ICMJE. Такой вклад можно указать в благодарностях с согласия участника.])
-  #point([Сбор данных.], [Существенный вклад в получение данных удовлетворяет первому критерию. Участнику следует дать возможность поработать над рукописью и одобрить её.])
-  #point([Анализ.], [Если исследователь существенно переработал анализ, пересмотрел научное содержание текста, одобрил финальную версию и взял ответственность, он соответствует всем четырём критериям.])
-]
-#slide([Зачем нужны критерии авторства?])[
-  #point([Признание вклада.], [Критерии дают команде основания включить людей, чья работа могла остаться незаметной.])
-  #point([Ответственность за публикацию.], [Авторы участвуют в разборе вопросов о данных, выводах и возможных ошибках.])
-  #point([Решения внутри команды.], [Согласованные правила помогают разбирать спорные случаи и снижают риск включения человека только из-за его должности.])
+#include "contribution.typ"
+
+#if section == "all" [
+  #slide(title: [Четыре критерия ICMJE])[
+    *Международный комитет редакторов медицинских журналов* \
+    #text(size: 17pt)[International Committee of Medical Journal Editors]
+
+    + Внести существенный вклад в замысел, дизайн или работу с данными.
+    + Подготовить текст статьи или критически пересмотреть её содержание.
+    + Одобрить версию для публикации.
+    + Взять ответственность за точность и добросовестность работы.
+
+    #v(0.5em)
+    По ICMJE для биомедицинских журналов обязательны все четыре критерия.
+  ]
+
+  #slide(title: [Где проходит граница авторства?])[
+    *Примеры по рекомендациям ICMJE*
+
+    - *Получение гранта.* Его можно отметить в благодарностях.
+    - *Сбор данных.* Участнику, внёсшему существенный вклад, предлагают поработать над статьёй.
+    - *Анализ.* Для авторства также нужно участвовать в подготовке текста, одобрить его и взять ответственность.
+  ]
+
+  #slide(title: [Зачем нужны критерии авторства?])[
+    - *Признание вклада.* Учитывать работу, которую легко упустить.
+    - *Ответственность.* Понимать, кто отвечает за опубликованные выводы.
+    - *Решения в команде.* Обсуждать спорные случаи по согласованным правилам.
+  ]
+
+  #slide(title: [Как описать вклад каждого?])[
+    *CRediT (Contributor Role Taxonomy)* \
+    Классификация 14 ролей участников исследования.
+
+    #v(0.5em)
+    - Анна разработала методику.
+    - Борис проанализировал данные.
+    - Вера подготовила черновик статьи.
+
+    #v(0.5em)
+    У одного человека может быть несколько ролей. \
+    Авторство определяют по правилам журнала.
+  ]
+
+  #slide(title: [Источники к блоку об авторстве])[
+    - #link("https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html")[Рекомендации ICMJE об авторах и участниках]
+    - #link("https://credit.niso.org/contributor-roles-defined/")[NISO (National Information Standards Organization). Роли в CRediT]
+  ]
 ]
 
-#slide([Как описать вклад каждого?])[
-  CRediT описывает 14 ролей, среди которых методология, программное обеспечение, анализ данных и подготовка черновика.
-  #v(6mm)
-  #point([Пример записи.], [Анна разработала методику, Борис выполнил анализ, Вера подготовила черновик. У одного участника может быть несколько ролей.])
-  #v(4mm)
-  Список ролей показывает, кто что сделал. Состав авторов определяют по правилам журнала.
-]
-
-#text(size: 30pt, weight: "bold")[Источники]
-#v(6mm)
-#point([ICMJE], [Рекомендации для биомедицинских журналов, раздел об авторах и участниках.])
-#link("https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html")[#text(fill: accent)[Открыть рекомендации ICMJE]]
-#v(5mm)
-#point([NISO], [CRediT, классификация ролей участников исследования.])
-#link("https://credit.niso.org/contributor-roles-defined/")[#text(fill: accent)[Открыть перечень ролей CRediT]]
+#contribution-sources

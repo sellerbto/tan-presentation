@@ -1,0 +1,8 @@
+# Источники к части «Что считается научным вкладом?»
+
+1. OECD. (2015). *Frascati Manual 2015: Guidelines for Collecting and Reporting Data on Research and Experimental Development*. The Measurement of Scientific, Technological and Innovation Activities. OECD Publishing, Paris. Гл. 2, § 2.5–2.7. [DOI 10.1787/9789264239012-en](https://doi.org/10.1787/9789264239012-en).
+2. DORA. (2013, 16 мая). *San Francisco Declaration on Research Assessment*. Рекомендации 3 и 5 для финансирующих организаций и научных учреждений. [Текст декларации](https://sfdora.org/read/).
+3. Research Excellence Framework. (2026, 11 ноября). *REF 2029: Annex A: Assessment criteria and level definitions*. Раздел CKU, Contribution to Knowledge and Understanding. [Приложение A](https://2029.ref.ac.uk/panel-criteria-and-working-methods/annex-a-assessment-criteria-and-level-definitions/).
+4. NeurIPS. (2026). *2026 Reviewer Guidelines*. Раздел General Reviewing Guidelines и пояснения к типам вклада. [Рекомендации основного трека](https://neurips.cc/Conferences/2026/ReviewerGuidelines).
+5. NeurIPS. (2026). *NeurIPS Evaluations & Datasets 2026 Reviewing Guidelines*. Разделы об оценке наборов данных, методологии и инструментов. [Рекомендации трека Evaluations & Datasets](https://neurips.cc/Conferences/2026/EvaluationsDatasetsReviewerGuidelines).
+6. Leviathan, Y., Kalman, M., & Matias, Y. (2023). Fast Inference from Transformers via Speculative Decoding. In *Proceedings of the 40th International Conference on Machine Learning* (PMLR, vol. 202, pp. 19274–19286). Диапазон 2–3× приведён в аннотации. Условия и отдельные измерения описаны в § 4.1 и таблице 2. [Публикация](https://proceedings.mlr.press/v202/leviathan23a.html).

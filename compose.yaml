@@ -5,4 +5,4 @@ services:
     volumes:
       - ./presentation:/project:ro
       - ./build:/output
-    command: ["compile", "--ignore-system-fonts", "main.typ", "/output/presentation.pdf"]
+    command: ["compile", "--ignore-system-fonts", "--font-path", "fonts", "main.typ", "/output/presentation.pdf"]

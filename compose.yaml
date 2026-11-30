@@ -1,0 +1,8 @@
+services:
+  typst:
+    image: ghcr.io/typst/typst:0.14.2@sha256:b756590c0713ca5707654f3035e345c1d25dece2051817c11cc5591ae89992d4
+    working_dir: /project
+    volumes:
+      - ./presentation:/project:ro
+      - ./build:/output
+    command: ["compile", "--ignore-system-fonts", "main.typ", "/output/presentation.pdf"]

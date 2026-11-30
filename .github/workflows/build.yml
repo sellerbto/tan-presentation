@@ -1,0 +1,18 @@
+name: Typst PDF
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose run --rm typst
+      - uses: actions/upload-artifact@v4
+        with:
+          name: presentation
+          path: build/presentation.pdf
+          if-no-files-found: error

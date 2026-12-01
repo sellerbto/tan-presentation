@@ -5,11 +5,12 @@
 #let section = sys.inputs.at("section", default: "presentation")
 #let contribution-only = section == "contribution"
 #let authorship-only = section == "authorship"
-#let participants = sys.inputs.at("participants", default: "")
+#let responsibility-only = section == "responsibility"
+#let participants = sys.inputs.at("participants", default: "Батуев Никита;Мамаев Георгий;Козлов Михаил")
 #let group-title = [Кто такой автор научной статьи?]
 #let group-subtitle = [Научный вклад, граница авторства и ответственность.]
 
-#set document(title: if contribution-only { [Что считается научным вкладом?] } else if authorship-only { [Где проходит граница авторства?] } else { group-title })
+#set document(title: if contribution-only { [Что считается научным вкладом?] } else if authorship-only { [Где проходит граница авторства?] } else if responsibility-only { [Зачем нужны критерии авторства?] } else { group-title })
 #set text(font: "Fira Sans", size: 21pt, lang: "ru")
 #set par(leading: 0.45em)
 #set list(spacing: 0.55em)
@@ -23,13 +24,13 @@
   ],
   config-colors(primary: rgb("#23373b"), neutral-lightest: white),
   config-info(
-    title: if authorship-only { [Где проходит граница авторства?] } else { group-title },
+    title: if authorship-only { [Где проходит граница авторства?] } else if responsibility-only { [Зачем нужны критерии авторства?] } else { group-title },
     subtitle: group-subtitle,
     institution: [Уральский федеральный университет],
   ),
 )
 
-#if not (contribution-only or authorship-only) [
+#if not (contribution-only or authorship-only or responsibility-only) [
   #title-slide(
     config: utils.merge-dicts(config-colors(primary: white), config-common(freeze-slide-counter: false)),
     title: [
@@ -41,12 +42,12 @@
       Участники группы
       #v(1.2em)
     ] else [
-      #participants
+      #text(size: 0.85em)[#participants.split(";").map(name => name.trim()).join(linebreak())]
     ],
   )
 ]
 
-#if not authorship-only [
+#if not (authorship-only or responsibility-only) [
   #include "contribution.typ"
 ]
 
@@ -54,6 +55,10 @@
   #include "authorship.typ"
 ]
 
-#if not authorship-only [
+#if section == "all" or responsibility-only [
+  #include "responsibility.typ"
+]
+
+#if not (authorship-only or responsibility-only) [
   #contribution-sources
 ]

@@ -121,54 +121,34 @@
   )
 ]
 
-// Each row spans one budget; 1fr divides that budget equally among its experiments.
-#let experiment-row(count, highlight-last: false) = grid(
-  columns: (1fr,) * count,
-  ..range(count).map(i => rect(
-    width: 100%,
-    height: 30pt,
-    fill: if highlight-last and i == count - 1 { ink } else { ink.lighten(82%) },
-    stroke: 1pt + white,
-  )),
-)
-
 #slide(
-  title: [Научный вклад может менять условия проведения исследований],
+  title: [Что считается научным вкладом?],
   align: top,
-  config: source-footer(link(dora-url)[DORA, рекомендации 3 и 5]),
 )[
-  #v(0.85em)
-  *Условный пример при фиксированном вычислительном бюджете* \
-  Бюджет 400 условных единиц
+  #v(0.95em)
+  #text(size: 27pt, weight: "medium")[
+    Научный вклад — результат исследовательской деятельности,
+    который расширяет существующее знание или создаёт новые возможности для его получения.
+  ]
 
-  #v(1.05em)
+  #v(1.1em)
   #grid(
-    columns: (4fr, 1fr),
-    column-gutter: 1.2em,
-    align: horizon + left,
-    grid(
-      columns: (203pt, 1fr),
-      column-gutter: 0.6em,
-      row-gutter: 0.85em,
-      align: horizon + left,
-      [*До оптимизации* \ 4 × 100 ед.],
-      experiment-row(4),
-      [*После оптимизации* \ 5 × 80 ед.],
-      experiment-row(5, highlight-last: true),
-    ),
-    [
-      #text(size: 37pt, weight: "medium")[+25%] \
-      экспериментов
-    ],
+    columns: (170pt, 1fr),
+    column-gutter: 0.9em,
+    row-gutter: 0.7em,
+    align: top + left,
+    [*Оригинальность*], [Что результат добавляет \
+      к существующему научному знанию?],
+    [*Обоснованность*], [Какие доказательства, данные или методы \
+      подтверждают результат?],
+    [*Значимость*], [Как результат способствует развитию \
+      научного знания или исследовательской практики?],
   )
 
-  #v(0.75em)
-  Стоимость эксперимента снизилась на 20%.
-
-  #v(0.95em)
+  #v(1.2em)
   #text(size: 18pt)[
-    Экономическая полезность — лишь один из возможных видов \
-    значимости научного результата.
+    Научный вклад может принимать разные формы: \
+    новое знание, метод, данные или исследовательский инструмент.
   ]
 ]
 
